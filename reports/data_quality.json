@@ -1,0 +1,46 @@
+{
+  "row_counts": {
+    "customers": 99441,
+    "sellers": 3095,
+    "category_translation": 71,
+    "products": 32951,
+    "orders": 99441,
+    "order_items": 112650,
+    "order_payments": 103886,
+    "order_reviews": 99224
+  },
+  "orders_by_status": {
+    "delivered": 96478,
+    "shipped": 1107,
+    "canceled": 625,
+    "unavailable": 609,
+    "invoiced": 314,
+    "processing": 301,
+    "created": 5,
+    "approved": 2
+  },
+  "referential_integrity": {
+    "orders_without_customer": 0,
+    "items_without_order": 0,
+    "items_without_product": 0,
+    "items_without_seller": 0,
+    "payments_without_order": 0,
+    "reviews_without_order": 0
+  },
+  "timestamp_anomalies": {
+    "delivered_status_but_no_delivery_date": 8,
+    "delivery_date_but_not_delivered_status": 6,
+    "delivered_before_purchase": 0,
+    "approved_before_purchase": 0,
+    "carrier_pickup_before_purchase": 161
+  },
+  "coverage_gaps": {
+    "orders_without_items": 775,
+    "orders_without_payment": 1,
+    "orders_without_review": 768,
+    "orders_with_multiple_reviews": 547,
+    "review_ids_used_by_multiple_orders": 789,
+    "products_without_category": 623,
+    "product_categories_without_translation": 0
+  }
+}

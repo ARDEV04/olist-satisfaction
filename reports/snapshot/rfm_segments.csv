@@ -1,0 +1,6 @@
+segment,customers,share_of_customers,revenue,share_of_revenue,avg_spend,avg_orders,avg_recency_days
+Lapsed high-value,21051,0.2216,6304763.54,0.4006,299.5,1.0,385.5
+Recent high-value,14649,0.1542,4440190.94,0.2821,303.11,1.0,140.8
+"Lapsed, lower value",34295,0.361,2488111.6,0.1581,72.55,1.0,387.2
+"Recent, lower value",22107,0.2327,1615680.27,0.1027,73.08,1.0,138.7
+Repeat buyers,2888,0.0304,890534.12,0.0566,308.36,2.114,270.5

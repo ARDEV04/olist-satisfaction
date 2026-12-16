@@ -1,0 +1,351 @@
+{
+  "dataset": {
+    "orders": 99441,
+    "analyzable_orders": 95824,
+    "analyzable_definition": "delivered, with a recorded delivery date and a review",
+    "items_gmv_brl": 13591643.7,
+    "first_month": "2016-09",
+    "last_month": "2018-10"
+  },
+  "headline": {
+    "late_rate": 0.0799,
+    "avg_review_score": 4.1558,
+    "late_share_of_orders": 0.0799,
+    "late_share_of_low_reviews": 0.3375,
+    "low_review_rate_overall": 0.1281
+  },
+  "late_vs_on_time": {
+    "n_on_time": 88163.0,
+    "n_late": 7661.0,
+    "mean_score_on_time": 4.2941,
+    "mean_score_late": 2.5651,
+    "mean_difference": 1.729,
+    "mean_difference_ci95_low": 1.691,
+    "mean_difference_ci95_high": 1.7666,
+    "low_review_rate_on_time": 0.0922,
+    "low_review_rate_late": 0.5407,
+    "mann_whitney_u": 524703275.0,
+    "p_value": 0.0,
+    "rank_biserial": 0.5537,
+    "prob_on_time_scores_higher": 0.7769
+  },
+  "dose_response_table": [
+    {
+      "delay_bucket": "1. 10+ days early",
+      "orders": 56905,
+      "avg_score": 4.323,
+      "low_review_rate": 0.0895,
+      "five_star_rate": 0.6404,
+      "share_of_orders": 0.5938
+    },
+    {
+      "delay_bucket": "2. 3-10 days early",
+      "orders": 26553,
+      "avg_score": 4.261,
+      "low_review_rate": 0.0945,
+      "five_star_rate": 0.6028,
+      "share_of_orders": 0.2771
+    },
+    {
+      "delay_bucket": "3. on time (up to 3 days early)",
+      "orders": 4705,
+      "avg_score": 4.133,
+      "low_review_rate": 0.1122,
+      "five_star_rate": 0.5507,
+      "share_of_orders": 0.0491
+    },
+    {
+      "delay_bucket": "4. 0-3 days late",
+      "orders": 2636,
+      "avg_score": 3.766,
+      "low_review_rate": 0.1912,
+      "five_star_rate": 0.4321,
+      "share_of_orders": 0.0275
+    },
+    {
+      "delay_bucket": "5. 3-7 days late",
+      "orders": 1773,
+      "avg_score": 2.316,
+      "low_review_rate": 0.6131,
+      "five_star_rate": 0.181,
+      "share_of_orders": 0.0185
+    },
+    {
+      "delay_bucket": "6. 7-14 days late",
+      "orders": 1748,
+      "avg_score": 1.743,
+      "low_review_rate": 0.7815,
+      "five_star_rate": 0.0789,
+      "share_of_orders": 0.0182
+    },
+    {
+      "delay_bucket": "7. 14+ days late",
+      "orders": 1504,
+      "avg_score": 1.709,
+      "low_review_rate": 0.7879,
+      "five_star_rate": 0.0698,
+      "share_of_orders": 0.0157
+    }
+  ],
+  "logistic_model": {
+    "n": 95823,
+    "late_binary": {
+      "odds_ratio": 12.276,
+      "ci95_low": 11.6543,
+      "ci95_high": 12.9308,
+      "p_value": 0.0
+    },
+    "late_binary_pseudo_r2": 0.1483,
+    "dose_response": {
+      "late_0_3d": {
+        "odds_ratio": 2.4963,
+        "ci95_low": 2.2562,
+        "ci95_high": 2.7619,
+        "p_value": 0.0
+      },
+      "late_3_7d": {
+        "odds_ratio": 17.0679,
+        "ci95_low": 15.4493,
+        "ci95_high": 18.856,
+        "p_value": 0.0
+      },
+      "late_7d_plus": {
+        "odds_ratio": 37.9521,
+        "ci95_low": 34.7398,
+        "ci95_high": 41.4613,
+        "p_value": 0.0
+      }
+    },
+    "controls": [
+      "log item value",
+      "freight share",
+      "items in basket",
+      "multiple sellers",
+      "instalments",
+      "customer state"
+    ]
+  },
+  "promise_padding": {
+    "share_delivered_before_promise": 0.9201,
+    "median_days_early": 11.9736,
+    "share_delivered_10_plus_days_early": 0.5938,
+    "median_actual_delivery_days": 10.2062
+  },
+  "peak_lateness": {
+    "threshold": 0.12,
+    "peak_months": [
+      "2017-11",
+      "2018-02",
+      "2018-03"
+    ],
+    "peak_late_rates": {
+      "2017-11": 0.1415,
+      "2018-02": 0.1589,
+      "2018-03": 0.2106
+    },
+    "peak_months_share_of_orders": 0.2159,
+    "peak_months_share_of_late_orders": 0.4596,
+    "other_months_median_late_rate": 0.0512
+  },
+  "levers": {
+    "regional_promise_recalibration": {
+      "assumption": "customers judge delivery against the promised date; a longer promise does not reduce conversion (untested)",
+      "target_late_rate": 0.0799,
+      "states_affected": 14,
+      "weighted_avg_buffer_days": 5.4627,
+      "late_orders_avoided": 1383.0,
+      "share_of_all_late_orders": 0.1805,
+      "platform_avg_score_uplift_up_to": 0.025,
+      "unhappy_reviews_avoided_up_to": 620.1993,
+      "by_state": [
+        {
+          "state": "RJ",
+          "orders": 12211,
+          "late_rate": 0.1329,
+          "buffer_days": 6.8279,
+          "late_orders_avoided": 646
+        },
+        {
+          "state": "BA",
+          "orders": 3229,
+          "late_rate": 0.1372,
+          "buffer_days": 5.5386,
+          "late_orders_avoided": 184
+        },
+        {
+          "state": "CE",
+          "orders": 1273,
+          "late_rate": 0.1524,
+          "buffer_days": 9.2915,
+          "late_orders_avoided": 92
+        },
+        {
+          "state": "MA",
+          "orders": 712,
+          "late_rate": 0.1924,
+          "buffer_days": 8.6993,
+          "late_orders_avoided": 80
+        },
+        {
+          "state": "ES",
+          "orders": 1969,
+          "late_rate": 0.1188,
+          "buffer_days": 3.7223,
+          "late_orders_avoided": 76
+        },
+        {
+          "state": "AL",
+          "orders": 394,
+          "late_rate": 0.2335,
+          "buffer_days": 10.756,
+          "late_orders_avoided": 60
+        },
+        {
+          "state": "SC",
+          "orders": 3519,
+          "late_rate": 0.0963,
+          "buffer_days": 1.0417,
+          "late_orders_avoided": 57
+        },
+        {
+          "state": "PE",
+          "orders": 1579,
+          "late_rate": 0.1064,
+          "buffer_days": 2.8594,
+          "late_orders_avoided": 41
+        },
+        {
+          "state": "PI",
+          "orders": 471,
+          "late_rate": 0.1592,
+          "buffer_days": 5.6714,
+          "late_orders_avoided": 37
+        },
+        {
+          "state": "PA",
+          "orders": 933,
+          "late_rate": 0.119,
+          "buffer_days": 5.7853,
+          "late_orders_avoided": 36
+        },
+        {
+          "state": "MS",
+          "orders": 699,
+          "late_rate": 0.1159,
+          "buffer_days": 2.077,
+          "late_orders_avoided": 25
+        },
+        {
+          "state": "SE",
+          "orders": 334,
+          "late_rate": 0.1497,
+          "buffer_days": 9.0217,
+          "late_orders_avoided": 23
+        },
+        {
+          "state": "PB",
+          "orders": 512,
+          "late_rate": 0.1074,
+          "buffer_days": 3.7607,
+          "late_orders_avoided": 14
+        },
+        {
+          "state": "RN",
+          "orders": 471,
+          "late_rate": 0.1062,
+          "buffer_days": 2.4175,
+          "late_orders_avoided": 12
+        }
+      ]
+    },
+    "seller_improvement": {
+      "assumption": "late-vs-on-time satisfaction gap is causal and applies equally to these sellers' orders",
+      "worst_decile_sellers": 62.0,
+      "target_late_rate_median_seller": 0.0648,
+      "avoidable_late_orders": 594.8353,
+      "avoidable_late_orders_share_of_all_late": 0.0776,
+      "platform_late_rate_before": 0.0799,
+      "platform_late_rate_after": 0.0737,
+      "platform_avg_score_uplift_up_to": 0.0107,
+      "unhappy_reviews_avoided_up_to": 266.7509,
+      "platform_low_review_rate_before": 0.1281
+    }
+  },
+  "seller_concentration": {
+    "eligible_sellers": 623.0,
+    "decile_size": 62.0,
+    "worst_decile_late_rate_min": 0.1458,
+    "worst_decile_share_of_orders": 0.0602,
+    "worst_decile_share_of_late_orders": 0.1429,
+    "worst_decile_late_rate": 0.1867,
+    "worst_decile_avg_score": 3.8371,
+    "other_sellers_late_rate": 0.0718,
+    "other_sellers_avg_score": 4.1456,
+    "top_decile_by_late_count_share_of_late_orders": 0.4943,
+    "median_seller_late_rate": 0.0648
+  },
+  "retention": {
+    "repeat_customer_rate": 0.0304,
+    "avg_month1_retention": 0.0046,
+    "avg_retention_months_1_to_12": 0.0027
+  },
+  "reactivation_scenario": {
+    "scenario": "1% of lapsed high-value customers place one more order at their average spend",
+    "lapsed_high_value_customers": 21051.0,
+    "avg_spend": 299.5,
+    "added_revenue": 63047.745,
+    "added_revenue_share_of_total": 0.004
+  },
+  "rfm_segments": [
+    {
+      "segment": "Lapsed high-value",
+      "customers": 21051,
+      "share_of_customers": 0.2216,
+      "revenue": 6304763.54,
+      "share_of_revenue": 0.4006,
+      "avg_spend": 299.5,
+      "avg_orders": 1.0,
+      "avg_recency_days": 385.5
+    },
+    {
+      "segment": "Recent high-value",
+      "customers": 14649,
+      "share_of_customers": 0.1542,
+      "revenue": 4440190.94,
+      "share_of_revenue": 0.2821,
+      "avg_spend": 303.11,
+      "avg_orders": 1.0,
+      "avg_recency_days": 140.8
+    },
+    {
+      "segment": "Lapsed, lower value",
+      "customers": 34295,
+      "share_of_customers": 0.361,
+      "revenue": 2488111.6,
+      "share_of_revenue": 0.1581,
+      "avg_spend": 72.55,
+      "avg_orders": 1.0,
+      "avg_recency_days": 387.2
+    },
+    {
+      "segment": "Recent, lower value",
+      "customers": 22107,
+      "share_of_customers": 0.2327,
+      "revenue": 1615680.27,
+      "share_of_revenue": 0.1027,
+      "avg_spend": 73.08,
+      "avg_orders": 1.0,
+      "avg_recency_days": 138.7
+    },
+    {
+      "segment": "Repeat buyers",
+      "customers": 2888,
+      "share_of_customers": 0.0304,
+      "revenue": 890534.12,
+      "share_of_revenue": 0.0566,
+      "avg_spend": 308.36,
+      "avg_orders": 2.114,
+      "avg_recency_days": 270.5
+    }
+  ]
+}

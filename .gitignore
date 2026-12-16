@@ -1,0 +1,11 @@
+# Raw data is licensed CC BY-NC-SA 4.0 and large: download it yourself (see data/README.md)
+data/raw/
+data/*.db
+*.db
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+.DS_Store
