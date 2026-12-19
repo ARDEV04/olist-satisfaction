@@ -210,6 +210,31 @@ pytest -q && ruff check .
 orders excluded), every SQL file, bootstrap determinism and the statistics functions. GitHub Actions runs `ruff`,
 `pytest` on Python 3.11 to 3.13, and renders the dashboard from the committed snapshot.
 
+### Browser tests (Selenium)
+
+`ui_tests/` drives the real dashboard in headless Chrome with Selenium and pytest: 23 tests in a page-object structure
+(`pages/dashboard.py` holds every selector and wait, `test_dashboard_ui.py` reads like user stories).
+
+```bash
+pip install -r requirements-ui.txt
+pytest ui_tests            # starts the Streamlit app on a free port itself, about a minute
+UI_BASE_URL=https://your-deployed-app pytest ui_tests   # same tests against a deployed copy
+```
+
+What they check: page title and heading; the four KPI cards against `reports/snapshot/kpis.csv`; the five tabs in order;
+that every tab renders a chart or table with no Streamlit error box; that the numbers quoted in the text (late versus
+on-time score, adjusted odds ratio and its confidence interval, the promise-recalibration estimate) equal `results.json`
+and that the "association, not causation" caveat stays next to the odds ratio; the sellers filters (the minimum-orders
+slider at four positions and the state multiselect combined with the slider) against counts computed from the CSV with
+pandas; the slider at its extremes; no severe browser console errors; and no horizontal overflow at phone width (390 px).
+Expected values are computed from the snapshot, so the tests fail when the page disagrees with the data and not when the
+data is legitimately refreshed. A screenshot is saved to `ui_tests/artifacts/` for every failing test, and CI uploads it.
+
+Checked for usefulness with six deliberate bugs in the app (an off-by-one in the slider filter, a wrong KPI value, the
+causation caveat removed, a crash in one tab, an inverted state filter, a renamed tab): each was caught by at least one
+test. Limitation: Streamlit draws data tables on a canvas, so the tests assert that a table renders but cannot read its
+cell values from the page.
+
 ## Layout
 
 ```
@@ -217,6 +242,7 @@ sql/        00 schema, 01 order_facts (one row per order), 02-07 analyses
 src/olist/  db.py (strict loader + quality report), queries.py, stats.py, figures.py, pipeline.py (CLI)
 app/        Streamlit dashboard
 tests/      pytest on a small synthetic dataset with a known answer
+ui_tests/   Selenium browser tests for the dashboard (page objects, fixtures, screenshots on failure)
 reports/    results.json, data_quality.json, figures/, snapshot/ (CSV inputs for the dashboard)
 ```
 

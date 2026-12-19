@@ -29,3 +29,24 @@ jobs:
           at = AppTest.from_file("app/streamlit_app.py", default_timeout=90).run()
           assert not at.exception, at.exception
           PY
+
+  ui-tests:
+    name: UI tests (Selenium, headless Chrome)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - run: pip install -r requirements-ui.txt
+      - run: ruff check ui_tests && ruff format --check ui_tests
+      - name: Run the browser tests against a freshly started dashboard
+        run: pytest ui_tests -v
+      - name: Keep screenshots and the server log when a test fails
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ui-test-artifacts
+          path: ui_tests/artifacts/
